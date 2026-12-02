@@ -19,7 +19,15 @@ export default function OpportunityDetailsScreen() {
 
     return (
         <FormPage>
-            <Header onBack={() => router.dismissTo("/opportunities")} />
+            <Header
+                onBack={() => {
+                    if (router.canGoBack()) {
+                        router.back();
+                    } else {
+                        router.dismissTo("/opportunities");
+                    }
+                }}
+            />
             <View style={ui.content}>
                 <View style={ui.greeting}>
                     <Text style={ui.muted}>{organization?.name ?? ""}</Text>

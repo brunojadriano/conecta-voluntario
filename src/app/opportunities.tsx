@@ -1,7 +1,8 @@
 import { router } from "expo-router";
-import { FlatList, Text, View } from "react-native";
-import { Button, vacancies } from "../components/Controls";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Button } from "../components/Controls";
 import { Header, Page, ui } from "../components/Layout";
+import OpportunityCard from "../components/OpportunityCard";
 import useSession from "../contexts/session/useSession";
 
 export default function OpportunitiesScreen() {
@@ -16,11 +17,18 @@ export default function OpportunitiesScreen() {
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={ui.content}
                 ListHeaderComponent={
-                    <View style={ui.greeting}>
-                        <Text style={ui.muted}>Olá, {user.name}!</Text>
-                        <Text style={ui.heading} accessibilityRole="header">
-                            Oportunidades
-                        </Text>
+                    <View style={styles.listHeader}>
+                        <View style={ui.greeting}>
+                            <Text style={ui.muted}>Olá, {user.name}!</Text>
+                            <Text style={ui.heading} accessibilityRole="header">
+                                Oportunidades
+                            </Text>
+                        </View>
+                        <Button
+                            secondary
+                            title="Meus interesses"
+                            onPress={() => router.push("/my-interests")}
+                        />
                     </View>
                 }
                 ListEmptyComponent={
@@ -29,34 +37,20 @@ export default function OpportunitiesScreen() {
                     </Text>
                 }
                 renderItem={({ item }) => (
-                    <View style={ui.card}>
-                        <View style={ui.greeting}>
-                            <Text style={ui.muted}>
-                                {
-                                    users.find(
-                                        (person) =>
-                                            person.id === item.organizationId,
-                                    )?.name
-                                }
-                            </Text>
-                            <Text style={ui.title}>{item.title}</Text>
-                        </View>
-                        <Text style={ui.body}>
-                            {vacancies(item.volunteersNeeded)}
-                        </Text>
-                        <Button
-                            secondary
-                            title="Ver detalhes"
-                            onPress={() =>
-                                router.push({
-                                    pathname: "/opportunity",
-                                    params: { id: item.id },
-                                })
-                            }
-                        />
-                    </View>
+                    <OpportunityCard
+                        opportunity={item}
+                        organizationName={
+                            users.find(
+                                (person) => person.id === item.organizationId,
+                            )?.name
+                        }
+                    />
                 )}
             />
         </Page>
     );
 }
+
+const styles = StyleSheet.create({
+    listHeader: { gap: 16 },
+});

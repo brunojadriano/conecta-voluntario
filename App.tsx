@@ -26,6 +26,10 @@ function SessionNavigator() {
                     name="opportunity"
                     options={{ title: "Detalhes da oportunidade" }}
                 />
+                <Stack.Screen
+                    name="my-interests"
+                    options={{ title: "Meus interesses" }}
+                />
             </Stack.Protected>
 
             <Stack.Protected guard={role === "ORGANIZATION"}>
