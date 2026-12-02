@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
-import { useSession } from "../../App";
+import useSession from "../contexts/session/useSession";
 import { LoginScreen } from "../screens/LoginScreen";
 
 export default function LoginRoute() {

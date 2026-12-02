@@ -1,4 +1,4 @@
-import { useSession } from "../../App";
+import useSession from "../contexts/session/useSession";
 import { RegisterScreen } from "../screens/RegisterScreen";
 
 export default function RegisterRoute() {

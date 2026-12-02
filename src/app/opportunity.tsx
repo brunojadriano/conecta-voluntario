@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
-import { useSession } from "../../App";
+import useSession from "../contexts/session/useSession";
 import { OpportunityDetailsScreen } from "../screens/OpportunityDetailsScreen";
 
 export default function OpportunityRoute() {

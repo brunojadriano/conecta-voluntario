@@ -1,4 +1,4 @@
-import { useSession } from "../../App";
+import useSession from "../contexts/session/useSession";
 import { MyOpportunitiesScreen } from "../screens/MyOpportunitiesScreen";
 
 export default function MyOpportunitiesRoute() {
